@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saifeddine Mahmoudi | Informatique, IA et développement logiciel</title>
+<meta name="description" content="Étudiant en 3e année d'informatique à l'ISIMG, à la recherche d'un stage de fin d'études (PFE) en IA et développement logiciel.">
+<meta property="og:title" content="Saifeddine Mahmoudi | Portfolio">
+<meta property="og:description" content="Informatique, IA et développement logiciel. À la recherche d'un stage PFE.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%232ec4b6'/%3E%3Ctext x='32' y='42' font-size='28' font-family='Arial' font-weight='700' text-anchor='middle' fill='%230f1a28'%3ESM%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f4f7f7;--surface:#ffffff;--ink:#0f1a28;--muted:#586577;--line:#dbe3e6;
+  --navy:#0f1a28;--teal:#2ec4b6;--teal-deep:#0b6b63;--tag:#e6f6f4;--tag-ink:#0b5e57;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0a111c;--surface:#101b2c;--ink:#e8eef2;--muted:#9aa8b8;--line:#1f2d45;--teal-deep:#52dccf;--tag:#12313a;--tag-ink:#7fe6db}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal-deep)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:4px}
+h1,h2,h3,p{margin:0}
+
+/* language toggle */
+html[lang="fr"] .en{display:none}
+html[lang="en"] .fr{display:none}
+
+/* layout: fixed identity column + content */
+.layout{display:grid;grid-template-columns:320px 1fr;min-height:100vh}
+aside{background:var(--navy);color:#fff;position:sticky;top:0;height:100vh;padding:40px 32px;display:flex;flex-direction:column;gap:28px;overflow-y:auto}
+.avatar{width:72px;height:72px;border-radius:50%;background:var(--teal);color:var(--navy);display:grid;place-items:center;font-weight:800;font-size:1.5rem}
+aside h1{font-size:2rem;line-height:1.08;letter-spacing:-.01em}
+aside .role{color:var(--teal);font-weight:600;font-size:.98rem;margin-top:8px}
+nav ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+nav a{display:block;padding:7px 0 7px 14px;border-left:2px solid #263650;color:#c3cfdb;text-decoration:none;font-size:.97rem}
+nav a:hover{color:#fff;border-left-color:var(--teal)}
+.contact{font-size:.93rem;color:#c3cfdb;display:grid;gap:6px;margin-top:auto}
+.contact a{color:#fff}
+.lang{display:flex;gap:8px}
+.lang button{background:transparent;border:1px solid #3a4a63;color:#c3cfdb;padding:5px 12px;border-radius:5px;font:inherit;font-size:.88rem;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:var(--navy);font-weight:700}
+
+main{padding:56px clamp(24px,5vw,72px) 40px;max-width:980px}
+section{margin-bottom:56px}
+h2{font-size:1.45rem;margin-bottom:22px;letter-spacing:-.005em}
+h2::after{content:"";display:block;width:44px;height:4px;background:var(--teal);margin-top:10px;border-radius:2px}
+
+.intro{font-size:1.28rem;line-height:1.55;max-width:46ch}
+.cta{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:12px 22px;border-radius:6px;font-weight:600;text-decoration:none;font-size:.97rem}
+.btn.primary{background:var(--navy);color:#fff}
+@media (prefers-color-scheme:dark){.btn.primary{background:var(--teal);color:var(--navy)}}
+.btn.ghost{border:1px solid var(--line);color:var(--ink);background:var(--surface)}
+.status{display:inline-flex;align-items:center;gap:10px;margin-bottom:22px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:.92rem;color:var(--muted)}
+.status i{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.18)}
+
+.focus{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:20px 22px}
+.card h3{font-size:1.04rem;margin-bottom:6px}
+.card p{color:var(--muted);font-size:.97rem}
+.card .meta{font-size:.9rem;color:var(--muted);margin-bottom:8px}
+
+.timeline{position:relative;padding-left:26px;border-left:2px solid var(--line);display:grid;gap:26px}
+.entry{position:relative}
+.entry::before{content:"";position:absolute;left:-33px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px var(--bg)}
+.entry h3{font-size:1.07rem}
+.entry .meta{color:var(--muted);font-size:.92rem;margin:2px 0 6px}
+.entry p{color:var(--ink)}
+
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.tag{background:var(--tag);color:var(--tag-ink);padding:3px 11px;border-radius:999px;font-size:.84rem;font-weight:600}
+
+.projects{display:grid;gap:16px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.skills .tags{margin-top:0}
+.skills h3{margin-bottom:12px}
+
+footer{padding:28px clamp(24px,5vw,72px) 40px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);max-width:980px}
+
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+  aside{position:static;height:auto;padding:28px 24px;gap:20px}
+  nav ul{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+  .contact{margin-top:0}
+  main{padding-top:36px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<aside>
+  <div class="avatar" aria-hidden="true">SM</div>
+  <div>
+    <h1>Saifeddine Mahmoudi</h1>
+    <p class="role"><span class="fr">Étudiant en informatique, IA et développement logiciel</span><span class="en">Computer science student, AI and software development</span></p>
+  </div>
+  <nav aria-label="Navigation">
+    <ul>
+      <li><a href="#profil"><span class="fr">Profil</span><span class="en">Profile</span></a></li>
+      <li><a href="#recherche"><span class="fr">Stage PFE</span><span class="en">Final-year internship</span></a></li>
+      <li><a href="#parcours"><span class="fr">Parcours</span><span class="en">Background</span></a></li>
+      <li><a href="#projets"><span class="fr">Projets</span><span class="en">Projects</span></a></li>
+      <li><a href="#competences"><span class="fr">Compétences</span><span class="en">Skills</span></a></li>
+      <li><a href="#creatif"><span class="fr">Créatif</span><span class="en">Creative work</span></a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="lang" role="group" aria-label="Langue / Language">
+    <button type="button" data-lang="fr" aria-pressed="true">Français</button>
+    <button type="button" data-lang="en" aria-pressed="false">English</button>
+  </div>
+  <div class="contact">
+    <span>Souk Lahad, Kébili, Tunisie</span>
+    <a href="tel:+21696612605">+216 96 612 605</a>
+    <a href="mailto:saifmahmoudi016@gmail.com">saifmahmoudi016@gmail.com</a>
+  </div>
+</aside>
+
+<div>
+<main>
+
+  <section id="profil">
+    <div class="status"><i></i><span class="fr">Disponible pour un stage de fin d’études (PFE)</span><span class="en">Available for a final-year internship</span></div>
+    <p class="intro fr">Étudiant en 3<sup>e</sup> année de licence en informatique à l’ISIMG, passionné par l’intelligence artificielle, le développement logiciel et les technologies web. Ma pratique du montage vidéo et du motion design m’a donné le sens du détail et de l’autonomie.</p>
+    <p class="intro en">Third-year computer science student at ISIMG, passionate about artificial intelligence, software development and web technologies. Working in video editing and motion design gave me an eye for detail and independence.</p>
+    <div class="cta">
+      <a class="btn primary" href="Saifeddine-Mahmoudi-CV.pdf" download><span class="fr">Télécharger le CV</span><span class="en">Download CV</span></a>
+      <a class="btn ghost" href="mailto:saifmahmoudi016@gmail.com"><span class="fr">Me contacter</span><span class="en">Get in touch</span></a>
+    </div>
+  </section>
+
+  <section id="recherche">
+    <h2><span class="fr">Ce que je recherche</span><span class="en">What I’m looking for</span></h2>
+    <div class="focus">
+      <div class="card"><h3><span class="fr">Intelligence artificielle appliquée</span><span class="en">Applied AI</span></h3><p><span class="fr">Expérimenter, évaluer et intégrer des solutions IA à des cas d’usage concrets.</span><span class="en">Experimenting with, evaluating and integrating AI solutions into real use cases.</span></p></div>
+      <div class="card"><h3><span class="fr">Développement web et logiciel</span><span class="en">Web and software development</span></h3><p><span class="fr">Concevoir des applications de bout en bout : interface, back-end et base de données.</span><span class="en">Building applications end to end: interface, back end and database.</span></p></div>
+      <div class="card"><h3><span class="fr">Données et recherche d’information</span><span class="en">Data and information retrieval</span></h3><p><span class="fr">Traitement de texte, indexation et exploitation de données, y compris à grande échelle.</span><span class="en">Text processing, indexing and data exploitation, including at scale.</span></p></div>
+    </div>
+  </section>
+
+  <section id="parcours">
+    <h2><span class="fr">Parcours</span><span class="en">Background</span></h2>
+    <div class="timeline">
+      <div class="entry">
+        <h3><span class="fr">Licence en informatique, 3<sup>e</sup> année</span><span class="en">Bachelor’s in computer science, 3rd year</span></h3>
+        <p class="meta">ISIMG, Gabès · 2024 – <span class="fr">aujourd’hui</span><span class="en">present</span></p>
+        <p><span class="fr">Génie logiciel, développement web et mobile, fondamentaux IA, bases de données, réseaux, Big Data.</span><span class="en">Software engineering, web and mobile development, AI fundamentals, databases, networks, Big Data.</span></p>
+      </div>
+      <div class="entry">
+        <h3>iTransform365</h3>
+        <p class="meta"><span class="fr">Stage · Solutions basées sur l’IA</span><span class="en">Internship · AI-based solutions</span></p>
+        <p><span class="fr">Participation au développement et à l’expérimentation de solutions IA, exploration d’applications pratiques et évaluation de solutions techniques.</span><span class="en">Took part in developing and experimenting with AI solutions, exploring practical applications and evaluating technical solutions.</span></p>
+      </div>
+      <div class="entry">
+        <h3>Tunisie Telecom</h3>
+        <p class="meta"><span class="fr">Stage d’immersion</span><span class="en">Immersion internship</span></p>
+        <p><span class="fr">Découverte des infrastructures télécom, des activités réseau et des méthodes de travail techniques.</span><span class="en">Introduction to telecom infrastructure, network operations and technical ways of working.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="projets">
+    <h2><span class="fr">Projets</span><span class="en">Projects</span></h2>
+    <div class="projects">
+      <div class="card">
+        <h3><span class="fr">Traitement de texte et recherche d’information</span><span class="en">Text processing and information retrieval</span></h3>
+        <p><span class="fr">Prétraitement de textes, analyse de documents et indexation.</span><span class="en">Text preprocessing, document analysis and indexing.</span></p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">NLP</span><span class="tag">Indexation</span></div>
+      </div>
+      <div class="card">
+        <h3><span class="fr">Applications web</span><span class="en">Web applications</span></h3>
+        <p><span class="fr">Interfaces HTML/CSS/JS, back-end PHP et Flask, front-end Angular.</span><span class="en">HTML/CSS/JS interfaces, PHP and Flask back ends, Angular front end.</span></p>
+        <div class="tags"><span class="tag">HTML/CSS/JS</span><span class="tag">PHP</span><span class="tag">Flask</span><span class="tag">Angular</span></div>
+      </div>
+      <div class="card">
+        <h3>Big Data</h3>
+        <p><span class="fr">Conteneurisation avec Docker et exercice WordCount MapReduce sous Hadoop.</span><span class="en">Containerization with Docker and a WordCount MapReduce exercise on Hadoop.</span></p>
+        <div class="tags"><span class="tag">Docker</span><span class="tag">Hadoop</span><span class="tag">MapReduce</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="competences">
+    <h2><span class="fr">Compétences</span><span class="en">Skills</span></h2>
+    <div class="skills">
+      <div class="card"><h3><span class="fr">Développement</span><span class="en">Development</span></h3><div class="tags"><span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">PHP</span><span class="tag">HTML5/CSS3</span><span class="tag">Angular</span><span class="tag">Flask</span></div></div>
+      <div class="card"><h3><span class="fr">IA et données</span><span class="en">AI and data</span></h3><div class="tags"><span class="tag"><span class="fr">Fondamentaux IA</span><span class="en">AI fundamentals</span></span><span class="tag"><span class="fr">Solutions IA</span><span class="en">AI solutions</span></span><span class="tag"><span class="fr">Traitement de texte</span><span class="en">Text processing</span></span></div></div>
+      <div class="card"><h3><span class="fr">Réseaux et systèmes</span><span class="en">Networks and systems</span></h3><div class="tags"><span class="tag"><span class="fr">Réseaux</span><span class="en">Networking</span></span><span class="tag">Docker</span><span class="tag">Hadoop</span><span class="tag">Linux</span></div></div>
+      <div class="card"><h3><span class="fr">Outils</span><span class="en">Tools</span></h3><div class="tags"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">VS Code</span></div></div>
+      <div class="card"><h3><span class="fr">Langues</span><span class="en">Languages</span></h3><p><span class="fr">Arabe (langue maternelle) · Français (intermédiaire) · Anglais (basique/intermédiaire) · Allemand (débutant)</span><span class="en">Arabic (native) · French (intermediate) · English (basic/intermediate) · German (beginner)</span></p></div>
+      <div class="card"><h3><span class="fr">Qualités</span><span class="en">Strengths</span></h3><p><span class="fr">Esprit d’analyse, créativité, adaptabilité, travail d’équipe, autonomie, gestion du temps.</span><span class="en">Analytical mind, creativity, adaptability, teamwork, independence, time management.</span></p></div>
+    </div>
+    <p class="meta" style="margin-top:18px;color:var(--muted)"><span class="fr"><strong>Certifications :</strong> Intelligence artificielle · Réseaux informatiques · Formation en robotique</span><span class="en"><strong>Certifications:</strong> Artificial intelligence · Computer networks · Robotics training</span></p>
+  </section>
+
+  <section id="creatif">
+    <h2><span class="fr">Expérience créative</span><span class="en">Creative work</span></h2>
+    <div class="timeline">
+      <div class="entry">
+        <h3><span class="fr">Monteur vidéo et motion designer</span><span class="en">Video editor and motion designer</span></h3>
+        <p class="meta">Freelance</p>
+        <p><span class="fr">Montage pour plateformes digitales et réseaux sociaux, motion graphics, animations et effets visuels, avec gestion autonome des projets.</span><span class="en">Editing for digital platforms and social media, motion graphics, animation and visual effects, managing projects independently.</span></p>
+      </div>
+      <div class="entry">
+        <h3>B7_STUDIO</h3>
+        <p class="meta"><span class="fr">Marketing digital et réseaux sociaux</span><span class="en">Digital marketing and social media</span></p>
+        <p><span class="fr">Création de contenus, vidéos promotionnelles et visuels ; réflexion sur le branding et la stratégie de contenu.</span><span class="en">Content creation, promotional videos and visuals; work on branding and content strategy.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <div class="card">
+      <p style="color:var(--ink);margin-bottom:14px"><span class="fr">Je cherche un stage de fin d’études en IA et développement logiciel. N’hésitez pas à m’écrire.</span><span class="en">I’m looking for a final-year internship in AI and software development. Feel free to write to me.</span></p>
+      <p><a href="mailto:saifmahmoudi016@gmail.com">saifmahmoudi016@gmail.com</a> · <a href="tel:+21696612605">+216 96 612 605</a></p>
+    </div>
+  </section>
+
+</main>
+<footer>© 2026 Saifeddine Mahmoudi · Souk Lahad, Kébili, Tunisie</footer>
+</div>
+
+</div>
+<script>
+(function(){
+  var buttons=document.querySelectorAll('.lang button');
+  function setLang(l){
+    document.documentElement.lang=l;
+    buttons.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l?'true':'false')});
+    try{localStorage.setItem('lang',l)}catch(e){}
+  }
+  buttons.forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang)})});
+  var saved=null;
+  try{saved=localStorage.getItem('lang')}catch(e){}
+  if(saved==='fr'||saved==='en')setLang(saved);
+})();
+</script>
+</body>
+</html>
